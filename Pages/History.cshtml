@@ -1,0 +1,20 @@
+@page
+<link rel="stylesheet" href="~/css/site.css" />
+
+<h2>Booking History</h2>
+
+<p id="history"></p>
+
+<script>
+let reservation = JSON.parse(localStorage.getItem("reservation"));
+let history = document.getElementById("history");
+
+if (reservation) {
+    history.innerHTML =
+        "Booking ID: " + reservation.bookingId +
+        "<br>Room: " + reservation.room +
+        "<br>Status: " + reservation.status;
+} else {
+    history.innerText = "No booking history available.";
+}
+</script>

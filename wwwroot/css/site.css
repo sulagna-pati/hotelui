@@ -1,0 +1,203 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+body {
+  min-height: 100vh;
+  background:
+      radial-gradient(circle at top left, #ff512f, transparent 40%),
+      radial-gradient(circle at bottom right, #1cb5e0, transparent 40%),
+      linear-gradient(135deg, #141e30, #243b55);
+  color: #f5f5f5;
+}
+
+/* ================= NAVBAR ================= */
+header {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+}
+
+nav {
+  max-width: 1300px;
+  margin: auto;
+  padding: 20px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav h2 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffcc70;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  box-shadow: 0 8px 20px rgba(255,81,47,0.6);
+}
+
+/* ================= MAIN CONTAINER ================= */
+.container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+/* ================= GLASS CARD ================= */
+.card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  padding: 40px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+  animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+  from {
+      opacity: 0;
+      transform: translateY(40px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* ================= HEADINGS ================= */
+h1 {
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #ffcc70;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #ffd580;
+}
+
+/* ================= FORM ================= */
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+  color: #f5f5f5;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  background: rgba(255,255,255,0.85);
+  color: #222;
+}
+
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 12px rgba(255,204,112,0.8);
+}
+
+/* ================= BUTTON ================= */
+button, .btn {
+  background: linear-gradient(135deg, #ff512f, #f09819);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 35px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(255,152,25,0.6);
+}
+
+/* ================= TABLE ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+table th {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: white;
+  padding: 16px;
+  font-weight: 600;
+}
+
+table td {
+  padding: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+table tr:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ================= STATUS ================= */
+.status-vacant {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.status-booked {
+  color: #ff5252;
+  font-weight: bold;
+}
+
+/* ================= ALERTS ================= */
+.alert-success {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  color: #fff;
+}
+
+.alert-error {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  color: #fff;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  margin-top: 90px;
+  padding: 22px;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  color: #ffcc70;
+}

@@ -1,0 +1,11 @@
+@page
+
+<h2>Room Status</h2>
+
+<p id="status"></p>
+
+<script>
+let data = JSON.parse(localStorage.getItem("booking"));
+document.getElementById("status").innerText =
+    data ? "Room Occupied (Booking ID: " + data.id + ")" : "All Rooms Available";
+</script>

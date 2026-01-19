@@ -1,0 +1,50 @@
+@page
+<link rel="stylesheet" href="~/css/site.css" />
+
+<h2>New Reservation</h2>
+
+<form onsubmit="return bookRoom()">
+    <label>Name</label>
+    <input id="name" type="text" required />
+
+    <label>Contact</label>
+    <input id="contact" type="number" required />
+
+    <label>Check-in Date</label>
+    <input id="checkin" type="number" placeholder="YYYYMMDD" required />
+
+    <label>Check-out Date</label>
+    <input id="checkout" type="number" placeholder="YYYYMMDD" required />
+
+    <label>Room Type</label>
+    <select id="room">
+        <option>Single</option>
+        <option>Double</option>
+        <option>Deluxe</option>
+    </select>
+
+    <button type="submit">Book</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+function bookRoom() {
+    let bookingId = "BK" + Math.floor(Math.random() * 10000);
+
+    let reservation = {
+        bookingId: bookingId,
+        name: document.getElementById("name").value,
+        room: document.getElementById("room").value,
+        status: "Pending"
+    };
+
+    localStorage.setItem("reservation", JSON.stringify(reservation));
+
+    document.getElementById("result").innerText =
+        "Reservation Successful! Booking ID: " + bookingId +
+        " (Waiting for Admin Approval)";
+
+    return false;
+}
+</script>

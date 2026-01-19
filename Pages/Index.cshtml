@@ -1,0 +1,21 @@
+﻿@page
+@model IndexModel
+<link rel="stylesheet" href="~/css/site.css" />
+
+<div class="login-container">
+    <h2>Hotel Booking Login</h2>
+
+    <form method="post">
+        <input type="text" name="Username" placeholder="User ID" />
+        <input type="password" name="Password" placeholder="Password" />
+
+        <select name="Role">
+            <option value="Customer">Customer</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="error">@Model.Message</p>
+</div>

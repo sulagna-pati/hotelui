@@ -1,0 +1,47 @@
+@page
+<link rel="stylesheet" href="~/css/site.css" />
+
+<h2>Reservation Approval (Admin)</h2>
+
+<div id="reservationDetails"></div>
+
+<label>Approve / Reject</label>
+<select id="statusSelect">
+    <option value="">Select</option>
+    <option value="Approved">Approve</option>
+    <option value="Rejected">Reject</option>
+</select>
+
+<br /><br />
+<button onclick="updateStatus()">Submit</button>
+
+<script>
+let reservation = JSON.parse(localStorage.getItem("reservation"));
+let display = document.getElementById("reservationDetails");
+
+if (reservation) {
+    display.innerHTML = `
+        <p><b>Booking ID:</b> ${reservation.bookingId}</p>
+        <p><b>Name:</b> ${reservation.name}</p>
+        <p><b>Room Type:</b> ${reservation.room}</p>
+        <p><b>Status:</b> ${reservation.status}</p>
+    `;
+} else {
+    display.innerText = "No reservations available.";
+}
+
+function updateStatus() {
+    let status = document.getElementById("statusSelect").value;
+
+    if (!status) {
+        alert("Please select Approve or Reject");
+        return;
+    }
+
+    reservation.status = status;
+    localStorage.setItem("reservation", JSON.stringify(reservation));
+
+    alert("Reservation " + status + " successfully.");
+    location.reload();
+}
+</script>

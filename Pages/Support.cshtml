@@ -1,0 +1,34 @@
+@page
+<link rel="stylesheet" href="~/css/site.css" />
+
+<h2>Customer Support</h2>
+
+<p><b>Contact Number:</b> 1800-123-456</p>
+<p><b>Email:</b> support@hotel.com</p>
+<p><b>Address:</b> Hotel Street, City</p>
+
+<h3>Feedback / Complaint</h3>
+
+<form onsubmit="return submitSupport()">
+    <label>Type of Complaint</label>
+    <select required>
+        <option>Room Issue</option>
+        <option>Billing Issue</option>
+        <option>Service Issue</option>
+    </select>
+
+    <label>Room Number</label>
+    <input type="number" required />
+
+    <label>Contact Number</label>
+    <input type="number" required />
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function submitSupport() {
+    alert("Your complaint has been submitted successfully.");
+    return false;
+}
+</script>
